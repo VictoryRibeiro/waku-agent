@@ -175,3 +175,41 @@ others. See [hosted/LICENSE](hosted/LICENSE). `waku/`, the harness itself and
 everything PyPI ships, is MIT. The Waku name, mark and design system belong to
 AutoManus Technologies, Inc. and are not MIT — see [LICENSE-BRAND](LICENSE-BRAND). Built by [@ShenSeanChen](https://github.com/ShenSeanChen)
 ([YouTube](https://www.youtube.com/@SeanAIStories) · [X](https://x.com/ShenSeanChen)).
+
+
+## API-First Design
+
+We write the spec **before** the code.
+
+### Why
+- Review contracts without implementing
+- Generate client SDKs early
+- No surprises for consumers
+
+### Workflow
+```
+1. Edit openapi.yaml
+2. Generate client stubs: openapi-generator
+3. Implement server: springdoc-openapi
+4. Validate: openapi-cli validate
+5. PR blocked if spec drift detected
+```
+
+### Generate
+```bash
+# Python SDK
+openapi-generator-cli generate -i openapi.yaml -g python -o sdk/python
+
+# TypeScript SDK
+openapi-generator-cli generate -i openapi.yaml -g typescript-fetch -o sdk/ts
+
+# Java (Spring stubs)
+openapi-generator-cli generate -i openapi.yaml -g spring -o server/
+```
+
+### Diff CI Check
+```bash
+openapi diff openapi.yaml openapi-last-release.yaml \
+  --state > breaking-changes.txt
+```
+Fail PR if breaking changes are unapproved.

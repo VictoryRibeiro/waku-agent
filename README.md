@@ -213,3 +213,10 @@ openapi diff openapi.yaml openapi-last-release.yaml \
   --state > breaking-changes.txt
 ```
 Fail PR if breaking changes are unapproved.
+
+
+## ✨ Contributors
+Thanks to all people who contributed to this project!
+[![Contributors](https://contrib.rocks/image?repo=VictoryRibeiro/waku-agent)](https://github.com/VictoryRibeiro/waku-agent/graphs/contributors)
+## 📄 License
+MIT
